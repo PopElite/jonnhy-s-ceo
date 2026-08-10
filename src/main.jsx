@@ -18,8 +18,11 @@ function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
 
   useEffect(() => {
-    localStorage.setItem('johnnys-ceo-save', JSON.stringify(state));
-  }, [state.player.money, state.vehiclesOwned.length, state.mission.step, state.time.minutes, state.phoneOpen]);
+    const save = window.setTimeout(() => {
+      localStorage.setItem('johnnys-ceo-save', JSON.stringify(state));
+    }, 150);
+    return () => window.clearTimeout(save);
+  }, [state.player.money, state.vehiclesOwned.length, state.listedVehicles.length, state.mission.step, state.phoneOpen]);
 
   const value = useMemo(() => ({ state, dispatch, vehicles, missions, npcs }), [state]);
 
