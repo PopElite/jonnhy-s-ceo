@@ -14,14 +14,12 @@ export function ActionControls() {
     start.current = { x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
-
   const move = (event) => {
     if (activePointer.current !== event.pointerId || !start.current) return;
     const joystick = normalizeStick(start.current, { x: event.clientX, y: event.clientY });
     setKnob({ x: joystick.x * 42, y: joystick.y * 42 });
     dispatch({ type: 'JOYSTICK', joystick: { ...joystick, pointerId: event.pointerId } });
   };
-
   const end = (event) => {
     if (activePointer.current !== event.pointerId) return;
     activePointer.current = null;
@@ -33,13 +31,14 @@ export function ActionControls() {
   return (
     <>
       <div className="joystick" onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
+        <i className="arrow up">▲</i><i className="arrow right">▶</i><i className="arrow down">▼</i><i className="arrow left">◀</i>
         <span style={{ transform: `translate(${knob.x}px,${knob.y}px)` }} />
       </div>
-      <div className="actions">
-        <button onClick={() => dispatch({ type: 'PHONE', open: true })}>📱Phone</button>
-        <button onClick={() => dispatch({ type: 'BUY_CAR' })}>🚗Buy</button>
-        <button onClick={() => dispatch({ type: 'REPAIR_CAR' })}>🔧Repair</button>
-        <button onClick={() => dispatch({ type: 'SELL_CAR' })}>🤝Sell</button>
+      <div className="actions pixel-panel">
+        <button onClick={() => dispatch({ type: 'PHONE', open: true })}><b>▣</b>Téléphone</button>
+        <button onClick={() => dispatch({ type: 'SELL_CAR' })}><b>🤝</b>Négocier</button>
+        <button onClick={() => dispatch({ type: 'BUY_CAR' })}><b>✥</b>Interagir</button>
+        <button onClick={() => dispatch({ type: 'REPAIR_CAR' })}><b>🔧</b>Réparer</button>
       </div>
     </>
   );

@@ -10,7 +10,7 @@ export const playerTemplate = {
   currentVehicle: null,
   inventory: [],
   properties: ['garage_oldtown_01'],
-  position: { x: 430, y: 390 },
+  position: { x: 16, y: 18 },
 };
 
 const fresh = {
@@ -34,7 +34,12 @@ const fresh = {
 export function createInitialState() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
-    return saved ? { ...fresh, ...saved } : fresh;
+    if (!saved) return fresh;
+    const position = saved.player?.position;
+    const migratedPlayer = position && (position.x > 42 || position.y > 34)
+      ? { ...saved.player, position: fresh.player.position }
+      : saved.player;
+    return { ...fresh, ...saved, player: { ...fresh.player, ...migratedPlayer } };
   } catch {
     return fresh;
   }
