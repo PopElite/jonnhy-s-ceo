@@ -1,0 +1,1 @@
+export const missions = [{ id: 'from_nothing', title: 'From Nothing', steps: ['Talk to Malik at the garage', 'Buy the defective Ruston Milehawk from Dom', 'Repair the engine with Malik', 'List the car in the phone Marketplace', 'Close the sale with Sarah', 'Profit made. Empire begins.'] }];
