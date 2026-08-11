@@ -1,0 +1,2 @@
+export const starterVehicle = { id: 'car_001', brand: 'Ruston', model: 'Milehawk', category: 'Class E', purchasePrice: 900, marketValue: 1450, condition: 38, mileage: 184000, prestige: 12, defect: 'Knocking engine' };
+export const vehicles = [starterVehicle, { id: 'car_002', brand: 'Velaris', model: 'V8 GT', category: 'Class B', purchasePrice: 18000, marketValue: 24000, condition: 72, mileage: 84000, prestige: 65 }];

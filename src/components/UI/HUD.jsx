@@ -1,0 +1,5 @@
+import React from 'react';
+import { useGame } from '../../main.jsx';
+import { cameraModes } from '../../engine/Camera.js';
+import { missions } from '../../data/missions.js';
+export function HUD(){const{state,dispatch}=useGame();const h=String(Math.floor(state.time.minutes/60)).padStart(2,'0'),m=String(Math.floor(state.time.minutes%60)).padStart(2,'0');const mission=missions[0];return <><section className="hud"><div><b>${state.player.money.toLocaleString()}</b><span>Cash</span></div><div><b>{h}:{m}</b><span>Day {state.time.day}</span></div><div><b>Rep {state.player.reputation.global}</b><span>Old Town</span></div></section><section className="mission"><b>{mission.title}</b><p>{mission.steps[state.mission.step]}</p><div className="trust"><i style={{width:`${state.mission.trust}%`}}/>Trust {state.mission.trust}</div></section><button className="map-btn" onClick={()=>{const order=Object.keys(cameraModes);dispatch({type:'CAMERA',mode:order[(order.indexOf(state.cameraMode)+1)%order.length]})}}>{cameraModes[state.cameraMode].label}</button></>}
